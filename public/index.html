@@ -107,8 +107,12 @@
             padding: 40px; text-align: center; position: relative; width: 100%;
         }
         .product-image-main {
-            width: 280px; height: 280px; margin: 0 auto 24px;
+            width: 320px; height: 320px; margin: 0 auto 24px;
             display: flex; align-items: center; justify-content: center;
+        }
+        .product-image-main img {
+            width: 100%; height: 100%; object-fit: contain; border-radius: 16px;
+            filter: drop-shadow(0 16px 32px rgba(0,0,0,0.3));
         }
         .product-gallery { display: flex; gap: 10px; justify-content: center; margin-bottom: 24px; }
         .product-thumb {
@@ -444,52 +448,20 @@
                 <div class="floating-tag ft2"><div class="ft-icon">&#128247;</div><div>Vân tay<br><strong>100 mẫu</strong></div></div>
                 <div class="floating-tag ft3"><div class="ft-icon">&#128225;</div><div>Bluetooth<br><strong>App Smart Lock</strong></div></div>
                 <div class="product-image-main">
-                    <!-- SVG Product Illustration -->
-                    <svg viewBox="0 0 300 300" width="260" height="260" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3a3a4a"/><stop offset="100%" style="stop-color:#1a1a2e"/></linearGradient>
-                            <linearGradient id="shackleGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#888"/><stop offset="100%" style="stop-color:#555"/></linearGradient>
-                            <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF6B00"/><stop offset="100%" style="stop-color:#FF8C38"/></linearGradient>
-                            <filter id="shadow1"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-opacity="0.25"/></filter>
-                            <filter id="glow1"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-                        </defs>
-                        <!-- Shackle -->
-                        <path d="M110,145 L110,85 Q110,40 150,40 Q190,40 190,85 L190,145" fill="none" stroke="url(#shackleGrad)" stroke-width="20" stroke-linecap="round" filter="url(#shadow1)"/>
-                        <!-- Body -->
-                        <rect x="85" y="135" width="130" height="130" rx="18" fill="url(#bodyGrad)" filter="url(#shadow1)"/>
-                        <rect x="85" y="135" width="130" height="130" rx="18" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-                        <!-- Fingerprint sensor circle -->
-                        <circle cx="150" cy="195" r="28" fill="url(#orangeGrad)" filter="url(#glow1)"/>
-                        <circle cx="150" cy="195" r="22" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                        <!-- Fingerprint lines -->
-                        <path d="M142,188 Q145,182 150,182 Q155,182 158,188" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/>
-                        <path d="M139,193 Q143,185 150,185 Q157,185 161,193" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" stroke-linecap="round"/>
-                        <path d="M137,198 Q142,188 150,188 Q158,188 163,198" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1" stroke-linecap="round"/>
-                        <path d="M140,203 Q143,194 150,191 Q157,194 160,203" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-linecap="round"/>
-                        <!-- LED indicator -->
-                        <circle cx="150" cy="156" r="4" fill="#22C55E"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
-                        <!-- USB-C port -->
-                        <rect x="143" y="252" width="14" height="5" rx="2" fill="#555"/>
-                        <!-- GOKU text -->
-                        <text x="150" y="240" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="3">GOKU</text>
-                        <!-- Bluetooth icon -->
-                        <g transform="translate(195, 155)" fill="none" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round">
-                            <path d="M0,0 L6,-6 L-2,-12 M0,0 L6,6 L-2,12"/>
-                        </g>
-                    </svg>
+                    <img src="https://media.tripmap.vn/marketplace/2025/10/khoa-thong-minh-goku-gk101-van-tay-bluetooth-chong-cat-chong-nuoc-gia-cuc-tot-950k-1760398077-600x600.webp" alt="Khóa thông minh GOKU GK101 - Vân tay + Bluetooth" loading="eager"/>
                 </div>
                 <div class="product-gallery">
                     <div class="product-thumb active">
-                        <svg viewBox="0 0 60 60" width="44" height="44"><rect x="15" y="25" width="30" height="28" rx="4" fill="#2a2a3e"/><path d="M23,25 L23,17 Q23,10 30,10 Q37,10 37,17 L37,25" fill="none" stroke="#777" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="38" r="6" fill="#FF6B00"/></svg>
+                        <img src="https://media.tripmap.vn/marketplace/2025/10/khoa-thong-minh-goku-gk101-van-tay-bluetooth-chong-cat-chong-nuoc-gia-cuc-tot-950k-1760398077-380x380.webp" alt="GOKU GK101" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
                     </div>
                     <div class="product-thumb">
-                        <svg viewBox="0 0 60 60" width="44" height="44"><circle cx="30" cy="30" r="20" fill="none" stroke="#FF6B00" stroke-width="2"/><path d="M25,27 Q28,22 30,22 Q32,22 35,27" fill="none" stroke="#FF6B00" stroke-width="1.5"/><path d="M23,31 Q27,24 30,24 Q33,24 37,31" fill="none" stroke="#FF6B00" stroke-width="1.2"/><text x="30" y="45" text-anchor="middle" fill="#aaa" font-size="7">VÂN TAY</text></svg>
+                        <img src="https://media.tripmap.vn/marketplace/2025/10/khoa-thong-minh-goku-gk101-van-tay-bluetooth-chong-cat-chong-nuoc-gia-cuc-tot-950k-1760398088-380x380.webp" alt="Thông số kích thước" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
                     </div>
                     <div class="product-thumb">
-                        <svg viewBox="0 0 60 60" width="44" height="44"><rect x="18" y="8" width="24" height="44" rx="4" fill="none" stroke="#3B82F6" stroke-width="2"/><circle cx="30" cy="44" r="3" fill="#3B82F6"/><rect x="22" y="14" width="16" height="22" rx="2" fill="rgba(59,130,246,0.15)"/><text x="30" y="28" text-anchor="middle" fill="#3B82F6" font-size="7" font-weight="700">APP</text></svg>
+                        <img src="https://media.tripmap.vn/marketplace/2025/10/khoa-thong-minh-goku-gk101-van-tay-bluetooth-chong-cat-chong-nuoc-gia-cuc-tot-950k-1760398083-380x380.webp" alt="Cảm biến vân tay" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
                     </div>
                     <div class="product-thumb">
-                        <svg viewBox="0 0 60 60" width="44" height="44"><path d="M20,35 L30,15 L40,35" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="35" x2="30" y2="48" stroke="#22C55E" stroke-width="2"/><circle cx="30" cy="48" r="3" fill="#22C55E"/><text x="30" y="58" text-anchor="middle" fill="#aaa" font-size="6">CHÌA CƠ</text></svg>
+                        <img src="https://media.tripmap.vn/marketplace/2025/10/khoa-thong-minh-goku-gk101-van-tay-bluetooth-chong-cat-chong-nuoc-gia-cuc-tot-950k-1760398086-380x380.webp" alt="App điều khiển" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
                     </div>
                 </div>
                 <div class="price-banner">
@@ -521,96 +493,21 @@
     </div>
     <div class="gallery-grid">
         <div class="gallery-images">
-            <!-- Main product image -->
-            <div class="gallery-img" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
-                <svg viewBox="0 0 600 300" width="100%" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2a2a4a;stop-opacity:0.5"/><stop offset="100%" style="stop-color:#1a1a3e;stop-opacity:0.5"/></linearGradient>
-                        <linearGradient id="b2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3a3a5a"/><stop offset="100%" style="stop-color:#1a1a3e"/></linearGradient>
-                        <linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#999"/><stop offset="100%" style="stop-color:#666"/></linearGradient>
-                        <linearGradient id="o2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF6B00"/><stop offset="100%" style="stop-color:#FF8C38"/></linearGradient>
-                        <filter id="ds2"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-opacity="0.3"/></filter>
-                    </defs>
-                    <!-- Lock 1 - Front view -->
-                    <g transform="translate(150, 150)" filter="url(#ds2)">
-                        <path d="M-30,-10 L-30,-55 Q-30,-90 0,-90 Q30,-90 30,-55 L30,-10" fill="none" stroke="url(#s2)" stroke-width="16" stroke-linecap="round"/>
-                        <rect x="-45" y="-15" width="90" height="95" rx="14" fill="url(#b2)"/>
-                        <rect x="-45" y="-15" width="90" height="95" rx="14" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-                        <circle cx="0" cy="25" r="20" fill="url(#o2)"/>
-                        <path d="M-6,20 Q-2,15 0,15 Q2,15 6,20" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
-                        <path d="M-9,25 Q-3,17 0,17 Q3,17 9,25" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-                        <path d="M-7,30 Q-2,22 0,20 Q2,22 7,30" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                        <circle cx="0" cy="-3" r="3" fill="#22C55E"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
-                        <text x="0" y="60" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter,sans-serif" font-size="8" font-weight="700" letter-spacing="2.5">GOKU</text>
-                    </g>
-                    <!-- Lock 2 - Side angle -->
-                    <g transform="translate(410, 150) skewY(-5)" filter="url(#ds2)">
-                        <path d="M-25,-5 L-25,-45 Q-25,-75 0,-75 Q25,-75 25,-45 L25,-5" fill="none" stroke="url(#s2)" stroke-width="14" stroke-linecap="round"/>
-                        <rect x="-38" y="-10" width="76" height="82" rx="12" fill="url(#b2)"/>
-                        <circle cx="0" cy="25" r="17" fill="url(#o2)"/>
-                        <path d="M-5,21 Q-1,17 0,17 Q1,17 5,21" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
-                        <path d="M-7,25 Q-2,18 0,18 Q2,18 7,25" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
-                        <circle cx="0" cy="3" r="2.5" fill="#3B82F6"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/></circle>
-                        <text x="0" y="52" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-family="Inter,sans-serif" font-size="7" font-weight="700" letter-spacing="2">GK101</text>
-                    </g>
-                    <!-- Decorative elements -->
-                    <circle cx="80" cy="60" r="30" fill="rgba(255,107,0,0.08)"/>
-                    <circle cx="520" cy="240" r="40" fill="rgba(59,130,246,0.06)"/>
-                    <text x="300" y="285" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-family="Inter,sans-serif" font-size="11" font-weight="600">GOKU GK101 &mdash; Smart Fingerprint Padlock</text>
-                </svg>
+            <!-- Main product image - Thông số kích thước -->
+            <div class="gallery-img" style="border-radius:16px; overflow:hidden;">
+                <img src="https://media.tripmap.vn/marketplace/2025/10/khoa-thong-minh-goku-gk101-van-tay-bluetooth-chong-cat-chong-nuoc-gia-cuc-tot-950k-1760398088-600x600.webp" alt="GOKU GK101 - Thông số kích thước chi tiết" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>
             </div>
-            <!-- Fingerprint detail -->
-            <div class="gallery-img" style="background: linear-gradient(135deg, #FF6B00, #FF8C38); border-radius:16px;">
-                <svg viewBox="0 0 280 280" width="100%" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="140" cy="130" r="65" fill="rgba(255,255,255,0.15)"/>
-                    <circle cx="140" cy="130" r="45" fill="rgba(255,255,255,0.1)"/>
-                    <path d="M125,120 Q130,108 140,108 Q150,108 155,120" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M120,130 Q128,112 140,112 Q152,112 160,130" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M118,140 Q126,118 140,116 Q154,118 162,140" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M122,148 Q128,126 140,120 Q152,126 158,148" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
-                    <circle cx="140" cy="130" r="5" fill="white" opacity="0.8"><animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/></circle>
-                    <text x="140" y="220" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="700">CẢM BIẾN VÂN TAY</text>
-                    <text x="140" y="240" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Inter,sans-serif" font-size="10">Nhận diện chỉ 0.5 giây</text>
-                </svg>
+            <!-- Sản phẩm chính + logo -->
+            <div class="gallery-img" style="border-radius:16px; overflow:hidden;">
+                <img src="https://media.tripmap.vn/marketplace/2025/10/khoa-thong-minh-goku-gk101-van-tay-bluetooth-chong-cat-chong-nuoc-gia-cuc-tot-950k-1760398077-600x600.webp" alt="GOKU GK101 - 100 vân tay - 12 tháng bảo hành" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>
             </div>
-            <!-- Bluetooth detail -->
-            <div class="gallery-img" style="background: linear-gradient(135deg, #1e3a5f, #3B82F6); border-radius:16px;">
-                <svg viewBox="0 0 280 280" width="100%" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Phone -->
-                    <rect x="90" y="50" width="60" height="110" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
-                    <rect x="98" y="62" width="44" height="75" rx="4" fill="rgba(255,255,255,0.08)"/>
-                    <circle cx="120" cy="148" r="5" fill="rgba(255,255,255,0.2)"/>
-                    <!-- Lock mini -->
-                    <g transform="translate(200, 100)">
-                        <path d="M-12,-5 L-12,-22 Q-12,-35 0,-35 Q12,-35 12,-22 L12,-5" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="6" stroke-linecap="round"/>
-                        <rect x="-18" y="-8" width="36" height="38" rx="6" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                        <circle cx="0" cy="10" r="7" fill="#FF6B00"/>
-                    </g>
-                    <!-- BLE waves -->
-                    <path d="M155,100 Q170,90 175,100 Q180,110 165,100" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></path>
-                    <path d="M160,95 Q180,82 187,95 Q194,108 170,95" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1"><animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.5s" repeatCount="indefinite"/></path>
-                    <text x="140" y="210" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="700">BLUETOOTH APP</text>
-                    <text x="140" y="230" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Inter,sans-serif" font-size="10">Điều khiển từ xa qua điện thoại</text>
-                </svg>
+            <!-- Cận cảnh cảm biến vân tay -->
+            <div class="gallery-img" style="border-radius:16px; overflow:hidden;">
+                <img src="https://media.tripmap.vn/marketplace/2025/10/khoa-thong-minh-goku-gk101-van-tay-bluetooth-chong-cat-chong-nuoc-gia-cuc-tot-950k-1760398083-600x600.webp" alt="GOKU GK101 - Cảm biến vân tay cận cảnh" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>
             </div>
-            <!-- Waterproof detail -->
-            <div class="gallery-img" style="background: linear-gradient(135deg, #134e4a, #22C55E); border-radius:16px;">
-                <svg viewBox="0 0 280 280" width="100%" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Shield -->
-                    <path d="M140,55 L185,75 L185,140 Q185,190 140,210 Q95,190 95,140 L95,75 Z" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
-                    <!-- Lock inside shield -->
-                    <g transform="translate(140, 125)">
-                        <path d="M-12,-8 L-12,-25 Q-12,-38 0,-38 Q12,-38 12,-25 L12,-8" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="5" stroke-linecap="round"/>
-                        <rect x="-16" y="-10" width="32" height="34" rx="5" fill="rgba(255,255,255,0.2)"/>
-                        <circle cx="0" cy="6" r="6" fill="white" opacity="0.8"/>
-                    </g>
-                    <!-- Water drops -->
-                    <path d="M75,80 Q78,70 81,80" fill="#4dd0e1" opacity="0.5"><animate attributeName="transform" type="translate" values="0,0;0,15;0,0" dur="3s" repeatCount="indefinite"/></path>
-                    <path d="M200,90 Q203,80 206,90" fill="#4dd0e1" opacity="0.4"><animate attributeName="transform" type="translate" values="0,0;0,20;0,0" dur="2.5s" repeatCount="indefinite" begin="0.5s"/></path>
-                    <path d="M85,150 Q88,140 91,150" fill="#4dd0e1" opacity="0.3"><animate attributeName="transform" type="translate" values="0,0;0,12;0,0" dur="2.8s" repeatCount="indefinite" begin="1s"/></path>
-                    <text x="140" y="225" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="700">CHỐNG CẮT &bull; CHỐNG NƯỚC</text>
-                    <text x="140" y="245" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Inter,sans-serif" font-size="10">Hợp kim nhôm cao cấp &bull; IP65</text>
-                </svg>
+            <!-- Lưu lịch sử / Lắp đặt thực tế -->
+            <div class="gallery-img" style="border-radius:16px; overflow:hidden;">
+                <img src="https://media.tripmap.vn/marketplace/2025/10/khoa-thong-minh-goku-gk101-van-tay-bluetooth-chong-cat-chong-nuoc-gia-cuc-tot-950k-1760398080-600x600.webp" alt="GOKU GK101 - Khóa thông minh lưu lịch sử" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>
             </div>
         </div>
         <div class="gallery-info">
@@ -679,33 +576,16 @@
         <p>Mọi thứ bạn cần biết về khóa thông minh GOKU GK101</p>
     </div>
     <div class="specs-inner">
-        <div class="specs-visual">
-            <svg viewBox="0 0 300 380" width="260" xmlns="http://www.w3.org/2000/svg">
+        <div class="specs-visual" style="padding:24px;">
+            <img src="https://media.tripmap.vn/marketplace/2025/10/khoa-thong-minh-goku-gk101-van-tay-bluetooth-chong-cat-chong-nuoc-gia-cuc-tot-950k-1760398088-600x600.webp" alt="GOKU GK101 - Thông số kỹ thuật" style="width:100%;max-width:400px;border-radius:16px;filter:drop-shadow(0 16px 32px rgba(0,0,0,0.3));" loading="lazy"/>
+            <!-- Hidden SVG to maintain structure -->
+            <svg viewBox="0 0 1 1" width="0" height="0" xmlns="http://www.w3.org/2000/svg" style="display:none;">
                 <defs>
-                    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3a3a5a"/><stop offset="100%" style="stop-color:#1a1a3e"/></linearGradient>
-                    <linearGradient id="s3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#999"/><stop offset="100%" style="stop-color:#666"/></linearGradient>
-                    <linearGradient id="o3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF6B00"/><stop offset="100%" style="stop-color:#FF8C38"/></linearGradient>
-                    <filter id="ds3"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-opacity="0.3"/></filter>
+                    <linearGradient id="bg3"><stop offset="0%"/></linearGradient>
+                    <linearGradient id="s3"><stop offset="0%"/></linearGradient>
+                    <linearGradient id="o3"><stop offset="0%"/></linearGradient>
+                    <filter id="ds3"><feDropShadow dx="0" dy="0" stdDeviation="0"/></filter>
                 </defs>
-                <!-- Main lock -->
-                <g transform="translate(150, 180)" filter="url(#ds3)">
-                    <path d="M-35,-15 L-35,-70 Q-35,-110 0,-110 Q35,-110 35,-70 L35,-15" fill="none" stroke="url(#s3)" stroke-width="18" stroke-linecap="round"/>
-                    <rect x="-50" y="-20" width="100" height="110" rx="16" fill="url(#bg3)"/>
-                    <circle cx="0" cy="25" r="24" fill="url(#o3)"/>
-                    <path d="M-7,19 Q-2,12 0,12 Q2,12 7,19" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
-                    <path d="M-10,25 Q-4,14 0,14 Q4,14 10,25" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
-                    <path d="M-8,31 Q-2,20 0,18 Q2,20 8,31" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                    <circle cx="0" cy="-5" r="3.5" fill="#22C55E"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
-                    <text x="0" y="70" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="9" font-weight="700" letter-spacing="2.5">GOKU</text>
-                    <rect x="-6" y="80" width="12" height="4" rx="2" fill="#555"/>
-                </g>
-                <!-- Dimension lines -->
-                <line x1="80" y1="70" x2="80" y2="290" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
-                <text x="70" y="185" text-anchor="end" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="10" transform="rotate(-90,70,185)">130mm</text>
-                <line x1="100" y1="298" x2="200" y2="298" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
-                <text x="150" y="315" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="10">68mm</text>
-                <!-- Labels -->
-                <text x="150" y="355" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="Inter" font-size="10">Hợp kim nhôm cao cấp</text>
             </svg>
         </div>
         <div class="specs-list">
