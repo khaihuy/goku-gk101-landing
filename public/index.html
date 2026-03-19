@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khóa Thông Minh GOKU GK101 | Công Nghệ Song Phúc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B00;
+            --primary-dark: #E55D00;
+            --primary-light: #FFF3E8;
+            --accent: #1A1A2E;
+            --accent-light: #16213E;
+            --text: #2D2D2D;
+            --text-light: #6B7280;
+            --white: #FFFFFF;
+            --bg: #F8F9FC;
+            --green: #22C55E;
+            --blue: #3B82F6;
+            --gradient: linear-gradient(135deg, #FF6B00 0%, #FF8C38 100%);
+            --gradient-dark: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            --gradient-blue: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+            --shadow: 0 4px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+            --radius: 16px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ==================== HEADER ==================== */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: box-shadow 0.3s;
+        }
+        .header.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.08); }
+        .header-inner {
+            max-width: 1200px; margin: 0 auto; padding: 0 24px;
+            height: 72px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 22px; color: var(--accent); }
+        .logo-icon { width: 42px; height: 42px; background: var(--gradient); border-radius: 11px; display: flex; align-items: center; justify-content: center; color: white; font-size: 17px; font-weight: 900; }
+        .header-nav { display: flex; align-items: center; gap: 28px; }
+        .header-nav a { text-decoration: none; color: var(--text-light); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+        .header-nav a:hover { color: var(--primary); }
+        .header-phone { display: flex; align-items: center; gap: 8px; background: var(--gradient); color: white; padding: 10px 22px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 15px; transition: all 0.2s; }
+        .header-phone:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,107,0,0.4); }
+        .mobile-menu { display: none; background: none; border: none; font-size: 26px; cursor: pointer; }
+
+        /* ==================== MARQUEE ==================== */
+        .marquee { background: var(--accent); color: rgba(255,255,255,0.9); padding: 8px 0; font-size: 13px; font-weight: 500; overflow: hidden; margin-top: 72px; }
+        .marquee-inner { display: flex; animation: marquee 30s linear infinite; white-space: nowrap; }
+        .marquee-item { padding: 0 40px; display: flex; align-items: center; gap: 8px; }
+        .marquee-item span { color: var(--primary); }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* ==================== HERO ==================== */
+        .hero {
+            padding: 80px 24px 60px;
+            background: var(--gradient-dark);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -40%; right: -15%;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(255,107,0,0.15) 0%, transparent 70%); border-radius: 50%;
+        }
+        .hero-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+            position: relative; z-index: 1;
+        }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,107,0,0.15); color: var(--primary); padding: 8px 18px; border-radius: 50px; font-size: 13px; font-weight: 600; margin-bottom: 20px; border: 1px solid rgba(255,107,0,0.25); }
+        .hero h1 { font-size: 48px; font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 18px; letter-spacing: -1px; }
+        .hero h1 span { color: var(--primary); }
+        .hero-desc { font-size: 17px; color: rgba(255,255,255,0.7); margin-bottom: 28px; line-height: 1.7; }
+        .hero-stats { display: flex; gap: 32px; margin-bottom: 32px; }
+        .hero-stat { text-align: center; }
+        .hero-stat-num { font-size: 32px; font-weight: 900; color: var(--primary); }
+        .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+        .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; border-radius: 50px; font-size: 16px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; font-family: inherit; }
+        .btn-primary { background: var(--gradient); color: white; box-shadow: 0 4px 24px rgba(255,107,0,0.35); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,107,0,0.5); }
+        .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.3); }
+        .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.05); }
+        .btn-green { background: linear-gradient(135deg, #22C55E, #16A34A); color: white; box-shadow: 0 4px 20px rgba(34,197,94,0.35); }
+        .btn-green:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(34,197,94,0.5); }
+
+        /* Hero Product Visual */
+        .hero-visual { position: relative; display: flex; justify-content: center; }
+        .product-showcase {
+            background: rgba(255,255,255,0.04); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 28px;
+            padding: 40px; text-align: center; position: relative; width: 100%;
+        }
+        .product-image-main {
+            width: 280px; height: 280px; margin: 0 auto 24px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .product-gallery { display: flex; gap: 10px; justify-content: center; margin-bottom: 24px; }
+        .product-thumb {
+            width: 64px; height: 64px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            background: rgba(255,255,255,0.05); transition: all 0.2s; overflow: hidden;
+        }
+        .product-thumb:hover, .product-thumb.active { border-color: var(--primary); background: rgba(255,107,0,0.1); }
+        .price-banner {
+            background: var(--gradient); color: white;
+            padding: 14px 30px; border-radius: 50px;
+            font-size: 26px; font-weight: 800; display: inline-flex; align-items: center; gap: 12px;
+            box-shadow: 0 8px 24px rgba(255,107,0,0.4);
+        }
+        .price-banner .old-price { text-decoration: line-through; opacity: 0.7; font-size: 16px; font-weight: 400; }
+        .floating-tag {
+            position: absolute; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+            padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+            color: white; font-size: 12px; font-weight: 500;
+            animation: floatTag 3s ease-in-out infinite;
+        }
+        .floating-tag .ft-icon { width: 32px; height: 32px; background: var(--gradient); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .ft1 { top: 10px; left: -10px; animation-delay: 0s; }
+        .ft2 { bottom: 80px; right: -10px; animation-delay: 1.5s; }
+        .ft3 { top: 45%; left: -20px; animation-delay: 0.8s; }
+        @keyframes floatTag { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+        /* ==================== TRUST BAR ==================== */
+        .trust-bar { background: var(--white); padding: 36px 24px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .trust-bar-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+        .trust-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-light); font-weight: 600; }
+        .trust-item .ti-icon { width: 42px; height: 42px; background: var(--primary-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+
+        /* ==================== SECTIONS COMMON ==================== */
+        .section { padding: 90px 24px; }
+        .section-header { text-align: center; max-width: 620px; margin: 0 auto 56px; }
+        .section-label { display: inline-block; background: var(--primary-light); color: var(--primary); padding: 6px 16px; border-radius: 50px; font-size: 12px; font-weight: 700; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1.5px; }
+        .section-header h2 { font-size: 38px; font-weight: 800; color: var(--accent); margin-bottom: 14px; letter-spacing: -0.5px; }
+        .section-header p { font-size: 16px; color: var(--text-light); line-height: 1.7; }
+
+        /* ==================== PRODUCT GALLERY ==================== */
+        .gallery-section { background: var(--bg); }
+        .gallery-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+        }
+        .gallery-images {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+        }
+        .gallery-img {
+            border-radius: 16px; overflow: hidden; aspect-ratio: 1;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.3s; cursor: pointer;
+        }
+        .gallery-img:hover { transform: scale(1.03); }
+        .gallery-img:first-child { grid-column: span 2; aspect-ratio: 2/1; }
+        .gallery-info h3 { font-size: 28px; font-weight: 800; color: var(--accent); margin-bottom: 16px; }
+        .gallery-info p { color: var(--text-light); margin-bottom: 20px; line-height: 1.7; }
+        .gallery-features { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+        .gallery-feature { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+        .gallery-feature .gf-check { width: 28px; height: 28px; background: rgba(34,197,94,0.1); color: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+
+        /* ==================== FEATURES ==================== */
+        .features { background: var(--white); }
+        .features-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .feature-card {
+            background: var(--bg); border-radius: var(--radius); padding: 32px;
+            transition: all 0.3s ease; border: 1px solid transparent; position: relative; overflow: hidden;
+        }
+        .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(255,107,0,0.1); background: var(--white); }
+        .feature-icon { width: 52px; height: 52px; border-radius: 13px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+        .fi-orange { background: var(--primary-light); }
+        .fi-blue { background: #EFF6FF; }
+        .fi-green { background: #F0FDF4; }
+        .fi-purple { background: #FAF5FF; }
+        .feature-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: var(--accent); }
+        .feature-card p { font-size: 14px; color: var(--text-light); line-height: 1.7; }
+
+        /* ==================== SPECS ==================== */
+        .specs { background: var(--bg); }
+        .specs-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .specs-visual {
+            background: var(--gradient-dark); border-radius: 24px; padding: 48px;
+            text-align: center; position: relative; overflow: hidden; min-height: 400px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .specs-visual::before { content:''; position:absolute; top:-40%; right:-40%; width:350px; height:350px; background:radial-gradient(circle,rgba(255,107,0,0.2) 0%,transparent 70%); }
+        .specs-list { display: flex; flex-direction: column; gap: 16px; }
+        .spec-row { display: flex; align-items: center; gap: 16px; padding: 18px; background: var(--white); border-radius: 14px; transition: all 0.2s; border: 1px solid rgba(0,0,0,0.04); }
+        .spec-row:hover { border-color: var(--primary); transform: translateX(4px); }
+        .spec-icon { width: 42px; height: 42px; background: var(--primary-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .spec-text strong { display: block; font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 2px; }
+        .spec-text span { font-size: 13px; color: var(--text-light); }
+
+        /* ==================== USE CASES ==================== */
+        .use-cases { background: var(--white); }
+        .use-cases-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .use-case-card {
+            text-align: center; padding: 32px 20px; border-radius: var(--radius);
+            background: var(--bg); transition: all 0.3s; border: 1px solid transparent;
+        }
+        .use-case-card:hover { background: var(--white); box-shadow: var(--shadow-lg); border-color: rgba(255,107,0,0.1); transform: translateY(-4px); }
+        .uc-icon { font-size: 48px; margin-bottom: 16px; }
+        .use-case-card h4 { font-size: 16px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+        .use-case-card p { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+        /* ==================== HOW IT WORKS ==================== */
+        .how-section { background: var(--accent); color: white; }
+        .how-section .section-label { background: rgba(255,107,0,0.2); }
+        .how-section .section-header h2 { color: white; }
+        .how-section .section-header p { color: rgba(255,255,255,0.6); }
+        .steps-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
+        .step-card { text-align: center; padding: 28px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); }
+        .step-num { width: 44px; height: 44px; background: var(--gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; margin: 0 auto 14px; }
+        .step-icon { font-size: 36px; margin-bottom: 10px; }
+        .step-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+        .step-card p { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+        /* ==================== COMPARISON ==================== */
+        .comparison { background: var(--bg); }
+        .comparison-table { max-width: 800px; margin: 0 auto; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+        .comp-row { display: grid; grid-template-columns: 2fr 1fr 1fr; align-items: center; }
+        .comp-header { background: var(--accent); color: white; }
+        .comp-header .comp-cell { font-weight: 700; font-size: 14px; padding: 18px 20px; }
+        .comp-body .comp-row { background: var(--white); border-bottom: 1px solid rgba(0,0,0,0.04); }
+        .comp-body .comp-row:nth-child(even) { background: var(--bg); }
+        .comp-cell { padding: 14px 20px; font-size: 14px; }
+        .comp-cell:not(:first-child) { text-align: center; }
+        .comp-check { color: var(--green); font-weight: 700; font-size: 18px; }
+        .comp-cross { color: #EF4444; font-weight: 700; font-size: 18px; }
+        .comp-highlight { background: rgba(255,107,0,0.04) !important; }
+
+        /* ==================== COMBO / PRICING ==================== */
+        .combo-section { background: var(--white); }
+        .combo-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .combo-card {
+            border-radius: 20px; overflow: hidden; border: 2px solid rgba(0,0,0,0.06);
+            transition: all 0.3s; position: relative; background: var(--white);
+        }
+        .combo-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .combo-card.popular { border-color: var(--primary); }
+        .combo-popular-tag {
+            position: absolute; top: 16px; right: 16px; z-index: 2;
+            background: var(--gradient); color: white; padding: 6px 14px;
+            border-radius: 50px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .combo-top { padding: 32px 28px 24px; }
+        .combo-name { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 8px; }
+        .combo-title { font-size: 22px; font-weight: 800; color: var(--accent); margin-bottom: 12px; }
+        .combo-desc { font-size: 14px; color: var(--text-light); line-height: 1.6; margin-bottom: 20px; }
+        .combo-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+        .combo-price { font-size: 36px; font-weight: 900; color: var(--primary); letter-spacing: -1px; }
+        .combo-original { text-decoration: line-through; color: var(--text-light); font-size: 16px; }
+        .combo-save { display: inline-block; background: #FEF2F2; color: #EF4444; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-bottom: 20px; }
+        .combo-items { padding: 0 28px 28px; }
+        .combo-items h5 { font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--text-light); letter-spacing: 1px; margin-bottom: 14px; }
+        .combo-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+        .combo-item:last-child { border: none; }
+        .ci-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .ci-orange { background: var(--primary-light); }
+        .ci-blue { background: #EFF6FF; }
+        .ci-green { background: #F0FDF4; }
+        .combo-cta { padding: 0 28px 28px; }
+        .combo-cta .btn { width: 100%; justify-content: center; }
+
+        /* ==================== TESTIMONIALS ==================== */
+        .testimonials { background: var(--bg); }
+        .testimonials-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .testimonial-card { background: var(--white); border-radius: var(--radius); padding: 28px; border: 1px solid rgba(0,0,0,0.04); }
+        .testimonial-stars { color: #F59E0B; font-size: 15px; margin-bottom: 14px; letter-spacing: 2px; }
+        .testimonial-text { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-avatar { width: 42px; height: 42px; background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: var(--primary); }
+        .testimonial-name { font-size: 13px; font-weight: 600; color: var(--accent); }
+        .testimonial-role { font-size: 12px; color: var(--text-light); }
+
+        /* ==================== FAQ ==================== */
+        .faq-section { background: var(--white); }
+        .faq-list { max-width: 720px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid rgba(0,0,0,0.06); }
+        .faq-question {
+            width: 100%; display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 0; background: none; border: none; cursor: pointer;
+            font-family: inherit; font-size: 16px; font-weight: 600; color: var(--accent); text-align: left;
+        }
+        .faq-question:hover { color: var(--primary); }
+        .faq-arrow { font-size: 20px; transition: transform 0.3s; color: var(--text-light); }
+        .faq-item.open .faq-arrow { transform: rotate(180deg); color: var(--primary); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .faq-answer-inner { padding: 0 0 20px; font-size: 14px; color: var(--text-light); line-height: 1.8; }
+
+        /* ==================== CTA ==================== */
+        .cta-section {
+            padding: 90px 24px; background: var(--gradient-dark); text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .cta-section::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background:radial-gradient(circle at center,rgba(255,107,0,0.1) 0%,transparent 60%); }
+        .cta-content { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+        .cta-content h2 { font-size: 38px; font-weight: 800; color: white; margin-bottom: 14px; }
+        .cta-content p { font-size: 17px; color: rgba(255,255,255,0.6); margin-bottom: 32px; }
+        .cta-phone { display: block; font-size: 36px; font-weight: 900; color: var(--primary); margin-bottom: 28px; text-decoration: none; }
+        .cta-channels { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+        .cta-channel { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); padding: 12px 20px; border-radius: 12px; color: white; text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+        .cta-channel:hover { background: rgba(255,255,255,0.15); }
+
+        /* ==================== FOOTER ==================== */
+        .footer { background: #0D0D1A; color: rgba(255,255,255,0.6); padding: 56px 24px 28px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .footer-brand h3 { color: white; font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+        .footer-brand p { font-size: 13px; line-height: 1.8; margin-bottom: 4px; }
+        .footer-col h4 { color: white; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px; }
+        .footer-col a { display: block; color: rgba(255,255,255,0.45); text-decoration: none; font-size: 13px; padding: 5px 0; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--primary); }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 20px; text-align: center; font-size: 12px; }
+
+        /* ==================== FLOATING CTA ==================== */
+        .floating-cta { position: fixed; bottom: 24px; right: 24px; z-index: 999; display: flex; flex-direction: column; gap: 10px; }
+        .float-btn { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; text-decoration: none; box-shadow: 0 4px 20px rgba(0,0,0,0.2); transition: transform 0.2s; border: none; cursor: pointer; color: white; }
+        .float-btn:hover { transform: scale(1.1); }
+        .float-phone { background: var(--gradient); animation: pulse 2s infinite; }
+        .float-zalo { background: #0068FF; font-weight: 900; font-size: 16px; }
+        @keyframes pulse { 0%,100%{box-shadow:0 4px 20px rgba(255,107,0,0.3)} 50%{box-shadow:0 4px 32px rgba(255,107,0,0.6)} }
+
+        /* Mobile bottom bar */
+        .mobile-bottom-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 1001; background: var(--white); border-top: 1px solid rgba(0,0,0,0.08); padding: 10px 16px; }
+        .mobile-bottom-bar-inner { display: flex; gap: 10px; }
+        .mobile-bottom-bar .btn { flex: 1; justify-content: center; padding: 14px; font-size: 14px; }
+
+        /* ==================== POPUP ==================== */
+        .popup-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; }
+        .popup-overlay.active { display: flex; }
+        .popup { background: white; border-radius: 20px; padding: 36px; max-width: 400px; width: 90%; text-align: center; position: relative; animation: popIn 0.3s ease; }
+        @keyframes popIn { from{transform:scale(0.9);opacity:0} to{transform:scale(1);opacity:1} }
+        .popup-close { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border: none; background: var(--bg); border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+        .popup h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+        .popup p { font-size: 13px; color: var(--text-light); margin-bottom: 20px; }
+        .popup input { width: 100%; padding: 13px 16px; border: 2px solid #E5E7EB; border-radius: 12px; font-size: 14px; margin-bottom: 10px; outline: none; transition: border-color 0.2s; font-family: inherit; }
+        .popup input:focus { border-color: var(--primary); }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero-stats { justify-content: center; }
+            .hero-cta { justify-content: center; }
+            .hero-visual { margin-top: 32px; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .specs-inner { grid-template-columns: 1fr; }
+            .combo-grid { grid-template-columns: 1fr; max-width: 440px; }
+            .use-cases-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+            .header-nav { display: none; }
+            .mobile-menu { display: block; }
+            .floating-tag { display: none; }
+        }
+        @media (max-width: 640px) {
+            .hero { padding: 60px 16px 40px; }
+            .hero h1 { font-size: 30px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: 1fr 1fr; }
+            .section-header h2 { font-size: 26px; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .use-cases-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-images { grid-template-columns: 1fr; }
+            .gallery-img:first-child { grid-column: span 1; }
+            .comp-cell { padding: 10px 12px; font-size: 12px; }
+            .floating-cta { display: none; }
+            .mobile-bottom-bar { display: block; }
+            .footer-inner { grid-template-columns: 1fr; }
+            .hero-stats { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="header" id="header">
+    <div class="header-inner">
+        <a href="#" class="logo">
+            <div class="logo-icon">SP</div>
+            SongPhuc.vn
+        </a>
+        <nav class="header-nav">
+            <a href="#gallery">Hình Ảnh</a>
+            <a href="#features">Tính Năng</a>
+            <a href="#specs">Thông Số</a>
+            <a href="#combo">Bảng Giá</a>
+            <a href="#faq">Hỏi Đáp</a>
+        </nav>
+        <a href="tel:0948453333" class="header-phone">&#9742; 0948 453 333</a>
+        <button class="mobile-menu" onclick="document.querySelector('.header-nav').classList.toggle('show')">&#9776;</button>
+    </div>
+</header>
+
+<!-- ==================== MARQUEE ==================== -->
+<div class="marquee">
+    <div class="marquee-inner">
+        <div class="marquee-item"><span>&#10004;</span> Chính hãng 100% &mdash; Bảo hành 12 tháng</div>
+        <div class="marquee-item"><span>&#128666;</span> MIỄN PHÍ giao hàng nội thành Hà Nội</div>
+        <div class="marquee-item"><span>&#128176;</span> Giá ưu đãi chỉ từ 950.000đ</div>
+        <div class="marquee-item"><span>&#128274;</span> Mở khóa vân tay chỉ 0.5 giây</div>
+        <div class="marquee-item"><span>&#128241;</span> Điều khiển qua App Bluetooth</div>
+        <div class="marquee-item"><span>&#128170;</span> Chống cắt &ndash; Chống nước</div>
+        <div class="marquee-item"><span>&#10004;</span> Chính hãng 100% &mdash; Bảo hành 12 tháng</div>
+        <div class="marquee-item"><span>&#128666;</span> MIỄN PHÍ giao hàng nội thành Hà Nội</div>
+        <div class="marquee-item"><span>&#128176;</span> Giá ưu đãi chỉ từ 950.000đ</div>
+        <div class="marquee-item"><span>&#128274;</span> Mở khóa vân tay chỉ 0.5 giây</div>
+    </div>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <div class="hero-badge">&#128293; Best Seller 2026 &mdash; Bán chạy #1</div>
+            <h1>Khóa Thông Minh<br><span>GOKU GK101</span></h1>
+            <p class="hero-desc">Mở khóa bằng vân tay chỉ 0.5 giây. Kết nối Bluetooth, chống cắt, chống nước. Giải pháp an ninh hiện đại cho mọi gia đình Việt.</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="hero-stat-num">0.5s</div><div class="hero-stat-label">Mở Khóa</div></div>
+                <div class="hero-stat"><div class="hero-stat-num">100</div><div class="hero-stat-label">Vân Tay</div></div>
+                <div class="hero-stat"><div class="hero-stat-num">IP65</div><div class="hero-stat-label">Chống Nước</div></div>
+                <div class="hero-stat"><div class="hero-stat-num">12</div><div class="hero-stat-label">Tháng BH</div></div>
+            </div>
+            <div class="hero-cta">
+                <a href="tel:0948453333" class="btn btn-primary">&#9742; Gọi Mua Ngay</a>
+                <a href="#combo" class="btn btn-outline">Xem Combo Ưu Đãi &#8595;</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="product-showcase">
+                <div class="floating-tag ft1"><div class="ft-icon">&#128274;</div><div>Chống cắt<br><strong>Hợp kim nhôm</strong></div></div>
+                <div class="floating-tag ft2"><div class="ft-icon">&#128247;</div><div>Vân tay<br><strong>100 mẫu</strong></div></div>
+                <div class="floating-tag ft3"><div class="ft-icon">&#128225;</div><div>Bluetooth<br><strong>App Smart Lock</strong></div></div>
+                <div class="product-image-main">
+                    <!-- SVG Product Illustration -->
+                    <svg viewBox="0 0 300 300" width="260" height="260" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3a3a4a"/><stop offset="100%" style="stop-color:#1a1a2e"/></linearGradient>
+                            <linearGradient id="shackleGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#888"/><stop offset="100%" style="stop-color:#555"/></linearGradient>
+                            <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF6B00"/><stop offset="100%" style="stop-color:#FF8C38"/></linearGradient>
+                            <filter id="shadow1"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-opacity="0.25"/></filter>
+                            <filter id="glow1"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                        </defs>
+                        <!-- Shackle -->
+                        <path d="M110,145 L110,85 Q110,40 150,40 Q190,40 190,85 L190,145" fill="none" stroke="url(#shackleGrad)" stroke-width="20" stroke-linecap="round" filter="url(#shadow1)"/>
+                        <!-- Body -->
+                        <rect x="85" y="135" width="130" height="130" rx="18" fill="url(#bodyGrad)" filter="url(#shadow1)"/>
+                        <rect x="85" y="135" width="130" height="130" rx="18" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                        <!-- Fingerprint sensor circle -->
+                        <circle cx="150" cy="195" r="28" fill="url(#orangeGrad)" filter="url(#glow1)"/>
+                        <circle cx="150" cy="195" r="22" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <!-- Fingerprint lines -->
+                        <path d="M142,188 Q145,182 150,182 Q155,182 158,188" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M139,193 Q143,185 150,185 Q157,185 161,193" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M137,198 Q142,188 150,188 Q158,188 163,198" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1" stroke-linecap="round"/>
+                        <path d="M140,203 Q143,194 150,191 Q157,194 160,203" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-linecap="round"/>
+                        <!-- LED indicator -->
+                        <circle cx="150" cy="156" r="4" fill="#22C55E"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+                        <!-- USB-C port -->
+                        <rect x="143" y="252" width="14" height="5" rx="2" fill="#555"/>
+                        <!-- GOKU text -->
+                        <text x="150" y="240" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="3">GOKU</text>
+                        <!-- Bluetooth icon -->
+                        <g transform="translate(195, 155)" fill="none" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round">
+                            <path d="M0,0 L6,-6 L-2,-12 M0,0 L6,6 L-2,12"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="product-gallery">
+                    <div class="product-thumb active">
+                        <svg viewBox="0 0 60 60" width="44" height="44"><rect x="15" y="25" width="30" height="28" rx="4" fill="#2a2a3e"/><path d="M23,25 L23,17 Q23,10 30,10 Q37,10 37,17 L37,25" fill="none" stroke="#777" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="38" r="6" fill="#FF6B00"/></svg>
+                    </div>
+                    <div class="product-thumb">
+                        <svg viewBox="0 0 60 60" width="44" height="44"><circle cx="30" cy="30" r="20" fill="none" stroke="#FF6B00" stroke-width="2"/><path d="M25,27 Q28,22 30,22 Q32,22 35,27" fill="none" stroke="#FF6B00" stroke-width="1.5"/><path d="M23,31 Q27,24 30,24 Q33,24 37,31" fill="none" stroke="#FF6B00" stroke-width="1.2"/><text x="30" y="45" text-anchor="middle" fill="#aaa" font-size="7">VÂN TAY</text></svg>
+                    </div>
+                    <div class="product-thumb">
+                        <svg viewBox="0 0 60 60" width="44" height="44"><rect x="18" y="8" width="24" height="44" rx="4" fill="none" stroke="#3B82F6" stroke-width="2"/><circle cx="30" cy="44" r="3" fill="#3B82F6"/><rect x="22" y="14" width="16" height="22" rx="2" fill="rgba(59,130,246,0.15)"/><text x="30" y="28" text-anchor="middle" fill="#3B82F6" font-size="7" font-weight="700">APP</text></svg>
+                    </div>
+                    <div class="product-thumb">
+                        <svg viewBox="0 0 60 60" width="44" height="44"><path d="M20,35 L30,15 L40,35" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="35" x2="30" y2="48" stroke="#22C55E" stroke-width="2"/><circle cx="30" cy="48" r="3" fill="#22C55E"/><text x="30" y="58" text-anchor="middle" fill="#aaa" font-size="6">CHÌA CƠ</text></svg>
+                    </div>
+                </div>
+                <div class="price-banner">
+                    <span class="old-price">1.200.000đ</span>
+                    950.000đ
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TRUST BAR ==================== -->
+<div class="trust-bar">
+    <div class="trust-bar-inner">
+        <div class="trust-item"><div class="ti-icon">&#9989;</div>Chính hãng 100%</div>
+        <div class="trust-item"><div class="ti-icon">&#128666;</div>Giao hàng toàn quốc</div>
+        <div class="trust-item"><div class="ti-icon">&#128736;</div>Bảo hành 12 tháng</div>
+        <div class="trust-item"><div class="ti-icon">&#9742;</div>Hỗ trợ kỹ thuật 24/7</div>
+        <div class="trust-item"><div class="ti-icon">&#128259;</div>Đổi mới trong 7 ngày</div>
+    </div>
+</div>
+
+<!-- ==================== GALLERY ==================== -->
+<section class="section gallery-section" id="gallery">
+    <div class="section-header">
+        <div class="section-label">Hình Ảnh Sản Phẩm</div>
+        <h2>Thiết Kế Chắc Chắn, Sang Trọng</h2>
+        <p>Hợp kim nhôm cao cấp, cảm biến vân tay thế hệ mới, chống nước chống cắt vượt trội</p>
+    </div>
+    <div class="gallery-grid">
+        <div class="gallery-images">
+            <!-- Main product image -->
+            <div class="gallery-img" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+                <svg viewBox="0 0 600 300" width="100%" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2a2a4a;stop-opacity:0.5"/><stop offset="100%" style="stop-color:#1a1a3e;stop-opacity:0.5"/></linearGradient>
+                        <linearGradient id="b2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3a3a5a"/><stop offset="100%" style="stop-color:#1a1a3e"/></linearGradient>
+                        <linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#999"/><stop offset="100%" style="stop-color:#666"/></linearGradient>
+                        <linearGradient id="o2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF6B00"/><stop offset="100%" style="stop-color:#FF8C38"/></linearGradient>
+                        <filter id="ds2"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-opacity="0.3"/></filter>
+                    </defs>
+                    <!-- Lock 1 - Front view -->
+                    <g transform="translate(150, 150)" filter="url(#ds2)">
+                        <path d="M-30,-10 L-30,-55 Q-30,-90 0,-90 Q30,-90 30,-55 L30,-10" fill="none" stroke="url(#s2)" stroke-width="16" stroke-linecap="round"/>
+                        <rect x="-45" y="-15" width="90" height="95" rx="14" fill="url(#b2)"/>
+                        <rect x="-45" y="-15" width="90" height="95" rx="14" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                        <circle cx="0" cy="25" r="20" fill="url(#o2)"/>
+                        <path d="M-6,20 Q-2,15 0,15 Q2,15 6,20" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
+                        <path d="M-9,25 Q-3,17 0,17 Q3,17 9,25" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+                        <path d="M-7,30 Q-2,22 0,20 Q2,22 7,30" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <circle cx="0" cy="-3" r="3" fill="#22C55E"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+                        <text x="0" y="60" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter,sans-serif" font-size="8" font-weight="700" letter-spacing="2.5">GOKU</text>
+                    </g>
+                    <!-- Lock 2 - Side angle -->
+                    <g transform="translate(410, 150) skewY(-5)" filter="url(#ds2)">
+                        <path d="M-25,-5 L-25,-45 Q-25,-75 0,-75 Q25,-75 25,-45 L25,-5" fill="none" stroke="url(#s2)" stroke-width="14" stroke-linecap="round"/>
+                        <rect x="-38" y="-10" width="76" height="82" rx="12" fill="url(#b2)"/>
+                        <circle cx="0" cy="25" r="17" fill="url(#o2)"/>
+                        <path d="M-5,21 Q-1,17 0,17 Q1,17 5,21" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                        <path d="M-7,25 Q-2,18 0,18 Q2,18 7,25" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+                        <circle cx="0" cy="3" r="2.5" fill="#3B82F6"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/></circle>
+                        <text x="0" y="52" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-family="Inter,sans-serif" font-size="7" font-weight="700" letter-spacing="2">GK101</text>
+                    </g>
+                    <!-- Decorative elements -->
+                    <circle cx="80" cy="60" r="30" fill="rgba(255,107,0,0.08)"/>
+                    <circle cx="520" cy="240" r="40" fill="rgba(59,130,246,0.06)"/>
+                    <text x="300" y="285" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-family="Inter,sans-serif" font-size="11" font-weight="600">GOKU GK101 &mdash; Smart Fingerprint Padlock</text>
+                </svg>
+            </div>
+            <!-- Fingerprint detail -->
+            <div class="gallery-img" style="background: linear-gradient(135deg, #FF6B00, #FF8C38); border-radius:16px;">
+                <svg viewBox="0 0 280 280" width="100%" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="140" cy="130" r="65" fill="rgba(255,255,255,0.15)"/>
+                    <circle cx="140" cy="130" r="45" fill="rgba(255,255,255,0.1)"/>
+                    <path d="M125,120 Q130,108 140,108 Q150,108 155,120" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M120,130 Q128,112 140,112 Q152,112 160,130" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M118,140 Q126,118 140,116 Q154,118 162,140" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M122,148 Q128,126 140,120 Q152,126 158,148" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="140" cy="130" r="5" fill="white" opacity="0.8"><animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/></circle>
+                    <text x="140" y="220" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="700">CẢM BIẾN VÂN TAY</text>
+                    <text x="140" y="240" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Inter,sans-serif" font-size="10">Nhận diện chỉ 0.5 giây</text>
+                </svg>
+            </div>
+            <!-- Bluetooth detail -->
+            <div class="gallery-img" style="background: linear-gradient(135deg, #1e3a5f, #3B82F6); border-radius:16px;">
+                <svg viewBox="0 0 280 280" width="100%" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Phone -->
+                    <rect x="90" y="50" width="60" height="110" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                    <rect x="98" y="62" width="44" height="75" rx="4" fill="rgba(255,255,255,0.08)"/>
+                    <circle cx="120" cy="148" r="5" fill="rgba(255,255,255,0.2)"/>
+                    <!-- Lock mini -->
+                    <g transform="translate(200, 100)">
+                        <path d="M-12,-5 L-12,-22 Q-12,-35 0,-35 Q12,-35 12,-22 L12,-5" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="6" stroke-linecap="round"/>
+                        <rect x="-18" y="-8" width="36" height="38" rx="6" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <circle cx="0" cy="10" r="7" fill="#FF6B00"/>
+                    </g>
+                    <!-- BLE waves -->
+                    <path d="M155,100 Q170,90 175,100 Q180,110 165,100" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></path>
+                    <path d="M160,95 Q180,82 187,95 Q194,108 170,95" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1"><animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.5s" repeatCount="indefinite"/></path>
+                    <text x="140" y="210" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="700">BLUETOOTH APP</text>
+                    <text x="140" y="230" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Inter,sans-serif" font-size="10">Điều khiển từ xa qua điện thoại</text>
+                </svg>
+            </div>
+            <!-- Waterproof detail -->
+            <div class="gallery-img" style="background: linear-gradient(135deg, #134e4a, #22C55E); border-radius:16px;">
+                <svg viewBox="0 0 280 280" width="100%" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Shield -->
+                    <path d="M140,55 L185,75 L185,140 Q185,190 140,210 Q95,190 95,140 L95,75 Z" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                    <!-- Lock inside shield -->
+                    <g transform="translate(140, 125)">
+                        <path d="M-12,-8 L-12,-25 Q-12,-38 0,-38 Q12,-38 12,-25 L12,-8" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="5" stroke-linecap="round"/>
+                        <rect x="-16" y="-10" width="32" height="34" rx="5" fill="rgba(255,255,255,0.2)"/>
+                        <circle cx="0" cy="6" r="6" fill="white" opacity="0.8"/>
+                    </g>
+                    <!-- Water drops -->
+                    <path d="M75,80 Q78,70 81,80" fill="#4dd0e1" opacity="0.5"><animate attributeName="transform" type="translate" values="0,0;0,15;0,0" dur="3s" repeatCount="indefinite"/></path>
+                    <path d="M200,90 Q203,80 206,90" fill="#4dd0e1" opacity="0.4"><animate attributeName="transform" type="translate" values="0,0;0,20;0,0" dur="2.5s" repeatCount="indefinite" begin="0.5s"/></path>
+                    <path d="M85,150 Q88,140 91,150" fill="#4dd0e1" opacity="0.3"><animate attributeName="transform" type="translate" values="0,0;0,12;0,0" dur="2.8s" repeatCount="indefinite" begin="1s"/></path>
+                    <text x="140" y="225" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="700">CHỐNG CẮT &bull; CHỐNG NƯỚC</text>
+                    <text x="140" y="245" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Inter,sans-serif" font-size="10">Hợp kim nhôm cao cấp &bull; IP65</text>
+                </svg>
+            </div>
+        </div>
+        <div class="gallery-info">
+            <h3>Khóa Vân Tay Thông Minh GOKU GK101</h3>
+            <p>Sản phẩm được thiết kế với chất liệu hợp kim nhôm cao cấp, bề mặt hoàn thiện tinh xảo, kết hợp công nghệ nhận diện vân tay thế hệ mới và kết nối Bluetooth thông minh.</p>
+            <div class="gallery-features">
+                <div class="gallery-feature"><div class="gf-check">&#10003;</div> Thân khóa hợp kim nhôm &mdash; chống cắt, chống gỉ sét</div>
+                <div class="gallery-feature"><div class="gf-check">&#10003;</div> Cảm biến vân tay bán dẫn &mdash; nhận diện 360&deg;</div>
+                <div class="gallery-feature"><div class="gf-check">&#10003;</div> Kết nối Bluetooth BLE 4.0 &mdash; tiết kiệm pin</div>
+                <div class="gallery-feature"><div class="gf-check">&#10003;</div> Cổng sạc USB Type-C &mdash; tiện lợi, phổ biến</div>
+                <div class="gallery-feature"><div class="gf-check">&#10003;</div> Chống nước IP65 &mdash; sử dụng ngoài trời</div>
+                <div class="gallery-feature"><div class="gf-check">&#10003;</div> Đi kèm 2 chìa cơ dự phòng khi hết pin</div>
+                <div class="gallery-feature"><div class="gf-check">&#10003;</div> App GOKU Smart Lock (iOS &amp; Android)</div>
+            </div>
+            <a href="tel:0948453333" class="btn btn-primary">&#9742; Tư Vấn Miễn Phí</a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FEATURES ==================== -->
+<section class="section features" id="features">
+    <div class="section-header">
+        <div class="section-label">Tính Năng Nổi Bật</div>
+        <h2>Tại Sao Hơn 10.000+ Khách Hàng Chọn GOKU GK101?</h2>
+        <p>Công nghệ hiện đại, thiết kế chắc chắn, giá cả phải chăng &mdash; bảo vệ ngôi nhà bạn 24/7.</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon fi-orange"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2"><path d="M12 2C8 2 5 5 5 9c0 2.5 1.5 4.5 3.5 5.5V17h7v-2.5C17.5 13.5 19 11.5 19 9c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="3"/></svg></div>
+            <h3>Mở Khóa Vân Tay 0.5 Giây</h3>
+            <p>Cảm biến vân tay bán dẫn thế hệ mới, nhận diện 360&deg; cực nhanh, lưu trữ lên đến 100 mẫu vân tay cho cả đại gia đình.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon fi-blue"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="18" r="1.5"/><line x1="9" y1="5" x2="15" y2="5"/></svg></div>
+            <h3>App Điều Khiển Bluetooth</h3>
+            <p>Tải app GOKU Smart Lock trên iOS &amp; Android. Mở khóa, thêm/xóa vân tay, theo dõi lịch sử và cấp quyền truy cập từ xa.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon fi-green"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7L12 2z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Chống Cắt Siêu Bền</h3>
+            <p>Thân khóa hợp kim nhôm cao cấp, quai khóa thép cứng chống cắt bằng các công cụ thông thường, chịu lực kéo &gt;2000N.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon fi-blue"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><path d="M12 2C7 2 3 6 3 11v2l-1 4h20l-1-4v-2c0-5-4-9-9-9z"/><path d="M7 17v1c0 3 10 3 10 0v-1"/><line x1="12" y1="2" x2="12" y2="5"/></svg></div>
+            <h3>Chống Nước IP65</h3>
+            <p>Tiêu chuẩn chống nước IP65, hoạt động ổn định trong mưa gió, sương muối. Lý tưởng cho cổng ngoài trời, kho hàng.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon fi-orange"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2"><path d="M5 18H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.19M15 6h2.81A2 2 0 0 1 20 8v8a2 2 0 0 1-2 2h-2"/><line x1="23" y1="13" x2="23" y2="11"/><rect x="7" y="4" width="6" height="16" rx="1"/></svg></div>
+            <h3>Pin Sạc USB Type-C</h3>
+            <p>Pin Lithium-ion 3.7V dung lượng lớn, sử dụng hàng tháng/lần sạc. Sạc nhanh qua USB Type-C, hỗ trợ sạc dự phòng khẩn cấp.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon fi-purple"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78z"/><path d="M15.5 8.5L19 5"/><path d="M14 11l5-5"/></svg></div>
+            <h3>Chìa Khóa Cơ Dự Phòng</h3>
+            <p>Đi kèm 2 chìa khóa cơ để mở trong trường hợp hết pin hoặc khẩn cấp. Đảm bảo bạn luôn vào được nhà trong mọi tình huống.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SPECS ==================== -->
+<section class="section specs" id="specs">
+    <div class="section-header">
+        <div class="section-label">Thông Số Kỹ Thuật</div>
+        <h2>Thông Số Chi Tiết</h2>
+        <p>Mọi thứ bạn cần biết về khóa thông minh GOKU GK101</p>
+    </div>
+    <div class="specs-inner">
+        <div class="specs-visual">
+            <svg viewBox="0 0 300 380" width="260" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3a3a5a"/><stop offset="100%" style="stop-color:#1a1a3e"/></linearGradient>
+                    <linearGradient id="s3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#999"/><stop offset="100%" style="stop-color:#666"/></linearGradient>
+                    <linearGradient id="o3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FF6B00"/><stop offset="100%" style="stop-color:#FF8C38"/></linearGradient>
+                    <filter id="ds3"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-opacity="0.3"/></filter>
+                </defs>
+                <!-- Main lock -->
+                <g transform="translate(150, 180)" filter="url(#ds3)">
+                    <path d="M-35,-15 L-35,-70 Q-35,-110 0,-110 Q35,-110 35,-70 L35,-15" fill="none" stroke="url(#s3)" stroke-width="18" stroke-linecap="round"/>
+                    <rect x="-50" y="-20" width="100" height="110" rx="16" fill="url(#bg3)"/>
+                    <circle cx="0" cy="25" r="24" fill="url(#o3)"/>
+                    <path d="M-7,19 Q-2,12 0,12 Q2,12 7,19" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+                    <path d="M-10,25 Q-4,14 0,14 Q4,14 10,25" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                    <path d="M-8,31 Q-2,20 0,18 Q2,20 8,31" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                    <circle cx="0" cy="-5" r="3.5" fill="#22C55E"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+                    <text x="0" y="70" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="9" font-weight="700" letter-spacing="2.5">GOKU</text>
+                    <rect x="-6" y="80" width="12" height="4" rx="2" fill="#555"/>
+                </g>
+                <!-- Dimension lines -->
+                <line x1="80" y1="70" x2="80" y2="290" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
+                <text x="70" y="185" text-anchor="end" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="10" transform="rotate(-90,70,185)">130mm</text>
+                <line x1="100" y1="298" x2="200" y2="298" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
+                <text x="150" y="315" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="10">68mm</text>
+                <!-- Labels -->
+                <text x="150" y="355" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="Inter" font-size="10">Hợp kim nhôm cao cấp</text>
+            </svg>
+        </div>
+        <div class="specs-list">
+            <div class="spec-row"><div class="spec-icon">&#128274;</div><div class="spec-text"><strong>Loại khóa</strong><span>Ổ khóa vân tay dạng cầu ngang (Padlock)</span></div></div>
+            <div class="spec-row"><div class="spec-icon">&#128406;</div><div class="spec-text"><strong>Cảm biến vân tay</strong><span>Bán dẫn 360° | Lưu 100 mẫu | Nhận diện 0.5s</span></div></div>
+            <div class="spec-row"><div class="spec-icon">&#128225;</div><div class="spec-text"><strong>Kết nối</strong><span>Bluetooth BLE 4.0 | Cự ly &lt;2m | 10 user đồng thời</span></div></div>
+            <div class="spec-row"><div class="spec-icon">&#128267;</div><div class="spec-text"><strong>Pin &amp; Sạc</strong><span>Lithium-ion 3.7V | Sạc USB Type-C</span></div></div>
+            <div class="spec-row"><div class="spec-icon">&#128170;</div><div class="spec-text"><strong>Chất liệu</strong><span>Hợp kim nhôm cao cấp | Quai thép cứng chống cắt</span></div></div>
+            <div class="spec-row"><div class="spec-icon">&#128167;</div><div class="spec-text"><strong>Chống nước</strong><span>Tiêu chuẩn IP65 | Sử dụng ngoài trời</span></div></div>
+            <div class="spec-row"><div class="spec-icon">&#128241;</div><div class="spec-text"><strong>Ứng dụng</strong><span>GOKU Smart Lock | iOS &amp; Android</span></div></div>
+            <div class="spec-row"><div class="spec-icon">&#128273;</div><div class="spec-text"><strong>Mở khóa</strong><span>3 cách: Vân tay + App Bluetooth + Chìa cơ</span></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== USE CASES ==================== -->
+<section class="section use-cases">
+    <div class="section-header">
+        <div class="section-label">Ứng Dụng</div>
+        <h2>Phù Hợp Cho Mọi Không Gian</h2>
+        <p>Từ gia đình đến doanh nghiệp, GOKU GK101 đáp ứng mọi nhu cầu bảo mật</p>
+    </div>
+    <div class="use-cases-grid">
+        <div class="use-case-card"><div class="uc-icon">&#127968;</div><h4>Cổng Nhà Ở</h4><p>Bảo vệ gia đình an toàn, cả nhà đều có thể mở bằng vân tay, không lo quên chìa</p></div>
+        <div class="use-case-card"><div class="uc-icon">&#127970;</div><h4>Văn Phòng</h4><p>Quản lý truy cập nhân viên, theo dõi lịch sử mở khóa qua app, cấp quyền từ xa</p></div>
+        <div class="use-case-card"><div class="uc-icon">&#128230;</div><h4>Kho Hàng</h4><p>Chống cắt chống nước, bảo vệ tài sản doanh nghiệp an toàn tuyệt đối</p></div>
+        <div class="use-case-card"><div class="uc-icon">&#127960;</div><h4>Phòng Trọ</h4><p>Chủ trọ dễ dàng quản lý nhiều phòng, cấp/hủy quyền truy cập qua điện thoại</p></div>
+    </div>
+</section>
+
+<!-- ==================== HOW IT WORKS ==================== -->
+<section class="section how-section">
+    <div class="section-header">
+        <div class="section-label">Hướng Dẫn</div>
+        <h2>Cài Đặt Cực Dễ Dàng</h2>
+        <p>Chỉ 4 bước đơn giản để bắt đầu sử dụng khóa thông minh GOKU GK101</p>
+    </div>
+    <div class="steps-grid">
+        <div class="step-card"><div class="step-num">1</div><div class="step-icon">&#128267;</div><h4>Sạc Đầy Pin</h4><p>Sạc pin qua USB Type-C đến khi đèn LED báo đầy</p></div>
+        <div class="step-card"><div class="step-num">2</div><div class="step-icon">&#128241;</div><h4>Tải App GOKU</h4><p>Cài đặt GOKU Smart Lock trên điện thoại iOS hoặc Android</p></div>
+        <div class="step-card"><div class="step-num">3</div><div class="step-icon">&#128406;</div><h4>Đăng Ký Vân Tay</h4><p>Thêm vân tay cho bạn và gia đình qua app hoặc trực tiếp trên khóa</p></div>
+        <div class="step-card"><div class="step-num">4</div><div class="step-icon">&#128274;</div><h4>Lắp Đặt &amp; Sử Dụng</h4><p>Lắp khóa vào cổng/cửa và bắt đầu sử dụng ngay lập tức</p></div>
+    </div>
+</section>
+
+<!-- ==================== COMPARISON ==================== -->
+<section class="section comparison">
+    <div class="section-header">
+        <div class="section-label">So Sánh</div>
+        <h2>GOKU GK101 vs Khóa Thường</h2>
+        <p>Nâng cấp bảo mật ngôi nhà của bạn ngay hôm nay</p>
+    </div>
+    <div class="comparison-table">
+        <div class="comp-header">
+            <div class="comp-row">
+                <div class="comp-cell">Tính Năng</div>
+                <div class="comp-cell" style="color: var(--primary);">GOKU GK101</div>
+                <div class="comp-cell">Khóa Thường</div>
+            </div>
+        </div>
+        <div class="comp-body">
+            <div class="comp-row"><div class="comp-cell">Mở bằng vân tay</div><div class="comp-cell comp-highlight"><span class="comp-check">&#10003;</span></div><div class="comp-cell"><span class="comp-cross">&#10007;</span></div></div>
+            <div class="comp-row"><div class="comp-cell">Điều khiển qua App</div><div class="comp-cell comp-highlight"><span class="comp-check">&#10003;</span></div><div class="comp-cell"><span class="comp-cross">&#10007;</span></div></div>
+            <div class="comp-row"><div class="comp-cell">Không cần mang chìa</div><div class="comp-cell comp-highlight"><span class="comp-check">&#10003;</span></div><div class="comp-cell"><span class="comp-cross">&#10007;</span></div></div>
+            <div class="comp-row"><div class="comp-cell">Chống cắt chuyên dụng</div><div class="comp-cell comp-highlight"><span class="comp-check">&#10003;</span></div><div class="comp-cell"><span class="comp-cross">&#10007;</span></div></div>
+            <div class="comp-row"><div class="comp-cell">Chống nước IP65</div><div class="comp-cell comp-highlight"><span class="comp-check">&#10003;</span></div><div class="comp-cell"><span class="comp-cross">&#10007;</span></div></div>
+            <div class="comp-row"><div class="comp-cell">Theo dõi lịch sử mở khóa</div><div class="comp-cell comp-highlight"><span class="comp-check">&#10003;</span></div><div class="comp-cell"><span class="comp-cross">&#10007;</span></div></div>
+            <div class="comp-row"><div class="comp-cell">Cấp quyền từ xa</div><div class="comp-cell comp-highlight"><span class="comp-check">&#10003;</span></div><div class="comp-cell"><span class="comp-cross">&#10007;</span></div></div>
+            <div class="comp-row"><div class="comp-cell">Chìa khóa cơ dự phòng</div><div class="comp-cell comp-highlight"><span class="comp-check">&#10003;</span></div><div class="comp-cell"><span class="comp-check">&#10003;</span></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== COMBO PRICING ==================== -->
+<section class="section combo-section" id="combo">
+    <div class="section-header">
+        <div class="section-label">Combo Ưu Đãi</div>
+        <h2>Chọn Gói Phù Hợp Với Bạn</h2>
+        <p>Mua combo tiết kiệm hơn &mdash; bảo vệ toàn diện cho ngôi nhà và doanh nghiệp</p>
+    </div>
+    <div class="combo-grid">
+        <!-- COMBO 1 -->
+        <div class="combo-card">
+            <div class="combo-top">
+                <div class="combo-name">Cơ Bản</div>
+                <div class="combo-title">Gói 1 Khóa</div>
+                <div class="combo-desc">Phù hợp cho cổng chính hoặc cửa phòng đơn lẻ</div>
+                <div class="combo-price-row">
+                    <div class="combo-price">950.000đ</div>
+                    <div class="combo-original">1.200.000đ</div>
+                </div>
+                <div class="combo-save">Tiết kiệm 250.000đ</div>
+            </div>
+            <div class="combo-items">
+                <h5>Bao gồm</h5>
+                <div class="combo-item"><div class="ci-icon ci-orange">&#128274;</div> 01 Khóa thông minh GOKU GK101</div>
+                <div class="combo-item"><div class="ci-icon ci-orange">&#128273;</div> 02 Chìa khóa cơ dự phòng</div>
+                <div class="combo-item"><div class="ci-icon ci-blue">&#128267;</div> 01 Cáp sạc USB Type-C</div>
+                <div class="combo-item"><div class="ci-icon ci-green">&#128214;</div> Hướng dẫn sử dụng tiếng Việt</div>
+                <div class="combo-item"><div class="ci-icon ci-green">&#128736;</div> Bảo hành chính hãng 12 tháng</div>
+            </div>
+            <div class="combo-cta">
+                <a href="tel:0948453333" class="btn btn-primary">&#9742; Đặt Mua Ngay</a>
+            </div>
+        </div>
+        <!-- COMBO 2 - POPULAR -->
+        <div class="combo-card popular">
+            <div class="combo-popular-tag">&#128293; Phổ Biến Nhất</div>
+            <div class="combo-top">
+                <div class="combo-name">An Toàn</div>
+                <div class="combo-title">Gói 2 Khóa + Phụ Kiện</div>
+                <div class="combo-desc">Bảo vệ cổng chính + cửa phụ, an toàn toàn diện cho gia đình</div>
+                <div class="combo-price-row">
+                    <div class="combo-price">1.750.000đ</div>
+                    <div class="combo-original">2.400.000đ</div>
+                </div>
+                <div class="combo-save">Tiết kiệm 650.000đ</div>
+            </div>
+            <div class="combo-items">
+                <h5>Bao gồm</h5>
+                <div class="combo-item"><div class="ci-icon ci-orange">&#128274;</div> 02 Khóa thông minh GOKU GK101</div>
+                <div class="combo-item"><div class="ci-icon ci-orange">&#128273;</div> 04 Chìa khóa cơ dự phòng</div>
+                <div class="combo-item"><div class="ci-icon ci-blue">&#128267;</div> 02 Cáp sạc USB Type-C</div>
+                <div class="combo-item"><div class="ci-icon ci-blue">&#128267;</div> 01 Sạc dự phòng mini 5000mAh</div>
+                <div class="combo-item"><div class="ci-icon ci-green">&#128736;</div> Miễn phí lắp đặt tận nơi (HN)</div>
+                <div class="combo-item"><div class="ci-icon ci-green">&#128736;</div> Bảo hành chính hãng 12 tháng</div>
+            </div>
+            <div class="combo-cta">
+                <a href="tel:0948453333" class="btn btn-green">&#9742; Đặt Combo Ngay</a>
+            </div>
+        </div>
+        <!-- COMBO 3 -->
+        <div class="combo-card">
+            <div class="combo-top">
+                <div class="combo-name">Doanh Nghiệp</div>
+                <div class="combo-title">Gói 5 Khóa + Lắp Đặt</div>
+                <div class="combo-desc">Dành cho kho hàng, phòng trọ, văn phòng cần nhiều khóa cùng lúc</div>
+                <div class="combo-price-row">
+                    <div class="combo-price">3.990.000đ</div>
+                    <div class="combo-original">6.000.000đ</div>
+                </div>
+                <div class="combo-save">Tiết kiệm 2.010.000đ</div>
+            </div>
+            <div class="combo-items">
+                <h5>Bao gồm</h5>
+                <div class="combo-item"><div class="ci-icon ci-orange">&#128274;</div> 05 Khóa thông minh GOKU GK101</div>
+                <div class="combo-item"><div class="ci-icon ci-orange">&#128273;</div> 10 Chìa khóa cơ dự phòng</div>
+                <div class="combo-item"><div class="ci-icon ci-blue">&#128267;</div> 05 Cáp sạc USB Type-C</div>
+                <div class="combo-item"><div class="ci-icon ci-blue">&#128267;</div> 01 Sạc dự phòng 10.000mAh</div>
+                <div class="combo-item"><div class="ci-icon ci-green">&#128736;</div> Miễn phí lắp đặt + khảo sát</div>
+                <div class="combo-item"><div class="ci-icon ci-green">&#128736;</div> Bảo hành 18 tháng + Hỗ trợ ưu tiên</div>
+            </div>
+            <div class="combo-cta">
+                <a href="tel:0948453333" class="btn btn-primary">&#9742; Liên Hệ Báo Giá</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="section testimonials">
+    <div class="section-header">
+        <div class="section-label">Đánh Giá</div>
+        <h2>Khách Hàng Nói Gì?</h2>
+        <p>Hàng nghìn khách hàng đã tin tưởng sử dụng khóa GOKU GK101 từ Song Phúc</p>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">"Cài vân tay cho cả nhà dùng, ai cũng mở được dễ dàng. Không cần mang chìa theo, tiện và an toàn cực kỳ! Anh kỹ thuật Song Phúc lắp rất nhanh."</p>
+            <div class="testimonial-author"><div class="testimonial-avatar">NT</div><div><div class="testimonial-name">Nguyễn Thảo</div><div class="testimonial-role">Chủ hộ, Ba Đình, Hà Nội</div></div></div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">"Mua combo 5 khóa cho 5 phòng trọ. Quản lý qua app rất tiện, biết ai mở phòng nào lúc nào. Giá rẻ hơn nhiều so với khóa vân tay cửa gỗ."</p>
+            <div class="testimonial-author"><div class="testimonial-avatar">TM</div><div><div class="testimonial-name">Trần Minh</div><div class="testimonial-role">Chủ phòng trọ, Cầu Giấy</div></div></div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">"Lắp cho kho hàng, chống cắt rất chắc chắn. Trời mưa vẫn hoạt động bình thường. Dùng 6 tháng rồi chưa gặp vấn đề gì, rất hài lòng."</p>
+            <div class="testimonial-author"><div class="testimonial-avatar">LH</div><div><div class="testimonial-name">Lê Hoàng</div><div class="testimonial-role">Chủ doanh nghiệp, TP.HCM</div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="section faq-section" id="faq">
+    <div class="section-header">
+        <div class="section-label">Hỏi Đáp</div>
+        <h2>Câu Hỏi Thường Gặp</h2>
+        <p>Giải đáp mọi thắc mắc về khóa thông minh GOKU GK101</p>
+    </div>
+    <div class="faq-list">
+        <div class="faq-item open">
+            <button class="faq-question">Khóa GOKU GK101 có bao nhiêu cách mở? <span class="faq-arrow">&#9660;</span></button>
+            <div class="faq-answer" style="max-height: 200px;"><div class="faq-answer-inner">GOKU GK101 có 3 phương thức mở khóa: <strong>Vân tay</strong> (nhận diện trong 0.5 giây), <strong>App Bluetooth</strong> trên điện thoại (cự ly khuyến nghị &lt;2m), và <strong>Chìa khóa cơ</strong> dự phòng (đi kèm 2 chìa). Bạn có thể sử dụng linh hoạt tùy tình huống.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Nếu hết pin thì mở khóa bằng cách nào? <span class="faq-arrow">&#9660;</span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Khi hết pin, bạn có 2 cách: sử dụng <strong>chìa khóa cơ</strong> đi kèm, hoặc cắm <strong>sạc dự phòng</strong> vào cổng USB Type-C ở đáy khóa &mdash; khóa sẽ hoạt động ngay lập tức trong khi đang sạc.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Khóa có chống nước không? Lắp ngoài trời được không? <span class="faq-arrow">&#9660;</span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Có! GOKU GK101 đạt tiêu chuẩn <strong>chống nước IP65</strong>, hoàn toàn phù hợp để lắp đặt ngoài trời như cổng nhà, kho hàng, hàng rào. Khóa hoạt động ổn định trong điều kiện mưa gió, sương muối.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Lưu được bao nhiêu vân tay? <span class="faq-arrow">&#9660;</span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Khóa lưu trữ lên đến <strong>100 mẫu vân tay</strong>, đủ cho cả đại gia đình hoặc đội ngũ nhân viên văn phòng. Ngoài ra, qua app Bluetooth có thể hỗ trợ <strong>10 người dùng đồng thời</strong> truy cập.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Có giao hàng tận nơi không? <span class="faq-arrow">&#9660;</span></button>
+            <div class="faq-answer"><div class="faq-answer-inner"><strong>Miễn phí</strong> giao hàng nội thành Hà Nội. Giao hàng toàn quốc qua các đơn vị vận chuyển uy tín (GHTK, GHN, Viettel Post). Thời gian giao: 1-2 ngày nội thành, 2-5 ngày tỉnh thành khác.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Chính sách bảo hành như thế nào? <span class="faq-arrow">&#9660;</span></button>
+            <div class="faq-answer"><div class="faq-answer-inner"><strong>Bảo hành chính hãng 12 tháng</strong> (gói Doanh Nghiệp: 18 tháng). Đổi mới trong 7 ngày nếu lỗi nhà sản xuất. Hỗ trợ kỹ thuật 24/7 qua hotline <strong>0948 453 333</strong>. Công Ty Song Phúc cam kết sản phẩm chính hãng 100%.</div></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Song Phúc có hỗ trợ lắp đặt không? <span class="faq-arrow">&#9660;</span></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Có! Đội ngũ kỹ thuật viên Song Phúc hỗ trợ <strong>lắp đặt tận nơi</strong> tại Hà Nội. Với gói Combo 2 Khóa trở lên, lắp đặt <strong>hoàn toàn miễn phí</strong>. Ngoài Hà Nội, chúng tôi hỗ trợ hướng dẫn lắp đặt qua video call.</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta-section" id="contact">
+    <div class="cta-content">
+        <h2>Bảo Vệ Ngôi Nhà Của Bạn Ngay Hôm Nay!</h2>
+        <p>Liên hệ hotline để được tư vấn miễn phí và nhận ưu đãi đặc biệt từ Song Phúc</p>
+        <a href="tel:0948453333" class="cta-phone">&#9742; 0948 453 333</a>
+        <a href="tel:0948453333" class="btn btn-primary" style="font-size:18px; padding: 18px 40px;">Gọi Ngay Để Đặt Hàng</a>
+        <div class="cta-channels">
+            <a href="https://zalo.me/0948453333" class="cta-channel" target="_blank"><strong style="color:#0068FF">Z</strong> Chat Zalo</a>
+            <a href="https://songphuc.vn" class="cta-channel" target="_blank">&#127760; songphuc.vn</a>
+            <a href="mailto:info@songphuc.vn" class="cta-channel">&#9993; Email</a>
+            <a href="https://facebook.com/songphucvn" class="cta-channel" target="_blank">&#128101; Facebook</a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h3>&#128736; Công Ty TNHH Công Nghệ Song Phúc</h3>
+            <p>&#128205; Số 5, Ngõ 331 Nguyễn Khang, Yên Hòa, Cầu Giấy, Hà Nội</p>
+            <p>&#9742; Hotline: <strong style="color:white">0948 453 333</strong></p>
+            <p>&#127760; Website: <a href="https://songphuc.vn" style="color:var(--primary)">songphuc.vn</a></p>
+            <p>&#128188; MST: 0107829738</p>
+            <p style="margin-top:10px; font-size:12px; line-height:1.7;">Hơn 10 năm kinh nghiệm cung cấp giải pháp khóa cửa thông minh, thiết bị an ninh, hệ thống kiểm soát ra vào. 1000+ dự án đã hoàn thiện.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Sản Phẩm</h4>
+            <a href="#">Khóa vân tay GOKU GK101</a>
+            <a href="#">Khóa cửa thông minh</a>
+            <a href="#">Camera an ninh</a>
+            <a href="#">Kiểm soát ra vào</a>
+            <a href="#">Thiết bị Smart Home</a>
+        </div>
+        <div class="footer-col">
+            <h4>Chính Sách</h4>
+            <a href="#">Hướng dẫn mua hàng</a>
+            <a href="#">Chính sách bảo hành</a>
+            <a href="#">Chính sách đổi trả</a>
+            <a href="#">Chính sách vận chuyển</a>
+            <a href="#">Bảo mật thông tin</a>
+        </div>
+        <div class="footer-col">
+            <h4>Hỗ Trợ</h4>
+            <a href="#">Hướng dẫn lắp đặt</a>
+            <a href="#">Cách cài đặt app</a>
+            <a href="#">Sửa chữa bảo trì</a>
+            <a href="#">Câu hỏi thường gặp</a>
+            <a href="tel:0948453333">Gọi 0948 453 333</a>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Công Ty TNHH Công Nghệ Song Phúc | songphuc.vn &mdash; Tất cả quyền được bảo lưu.</div>
+</footer>
+
+<!-- ==================== FLOATING CTA ==================== -->
+<div class="floating-cta">
+    <a href="tel:0948453333" class="float-btn float-phone" title="Gọi ngay">&#9742;</a>
+    <a href="https://zalo.me/0948453333" class="float-btn float-zalo" target="_blank" title="Chat Zalo">Z</a>
+</div>
+
+<!-- ==================== MOBILE BOTTOM BAR ==================== -->
+<div class="mobile-bottom-bar">
+    <div class="mobile-bottom-bar-inner">
+        <a href="tel:0948453333" class="btn btn-primary" style="font-size:14px; padding:14px 16px;">&#9742; Gọi Ngay</a>
+        <a href="https://zalo.me/0948453333" class="btn btn-green" style="font-size:14px; padding:14px 16px;" target="_blank">Chat Zalo</a>
+    </div>
+</div>
+
+<!-- ==================== POPUP ==================== -->
+<div class="popup-overlay" id="popup">
+    <div class="popup">
+        <button class="popup-close" onclick="closePopup()">&#10005;</button>
+        <div style="font-size:40px; margin-bottom:12px;">&#127873;</div>
+        <h3>Nhận Ưu Đãi Combo!</h3>
+        <p>Để lại SĐT, tư vấn viên sẽ gọi lại trong 5 phút với giá tốt nhất!</p>
+        <input type="text" placeholder="Họ và tên" />
+        <input type="tel" placeholder="Số điện thoại" />
+        <button class="btn btn-primary" onclick="closePopup()" style="width:100%; justify-content:center; margin-top:4px;">Nhận Tư Vấn Miễn Phí</button>
+        <p style="margin-top:12px; font-size:11px; color:#999;">Cam kết không spam. Thông tin được bảo mật.</p>
+    </div>
+</div>
+
+<script>
+    // Header scroll
+    window.addEventListener('scroll', () => { document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50); });
+
+    // Popup
+    setTimeout(() => {
+        if (!sessionStorage.getItem('popupShown')) {
+            document.getElementById('popup').classList.add('active');
+            sessionStorage.setItem('popupShown', 'true');
+        }
+    }, 10000);
+    function closePopup() { document.getElementById('popup').classList.remove('active'); }
+    document.getElementById('popup').addEventListener('click', function(e) { if (e.target === this) closePopup(); });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-answer').style.maxHeight = '0'; });
+            if (!isOpen) { item.classList.add('open'); answer.style.maxHeight = answer.scrollHeight + 'px'; }
+        });
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.feature-card, .spec-row, .step-card, .testimonial-card, .combo-card, .use-case-card, .gallery-img, .comp-row').forEach(el => {
+        el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 0.5s ease, transform 0.5s ease'; observer.observe(el);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => { e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior:'smooth', block:'start' }); });
+    });
+</script>
+
+</body>
+</html>
